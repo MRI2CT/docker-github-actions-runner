@@ -111,11 +111,9 @@ function install_powershell() {
 }
 
 function install_uv() {
-  local UV_VERSION
-
-  UV_VERSION=$(curl -sL -H "Accept: application/vnd.github+json" \
-    https://api.github.com/repos/astral-sh/uv/releases/latest \
-      | jq -r '.tag_name' | sed 's/^v//g')
+  # Same version as the MRI2CT dev boxes: CI shares their uv cache, and uv's cache
+  # layout changes between versions.
+  local UV_VERSION=0.9.28
 
   curl -LsSf "https://astral.sh/uv/${UV_VERSION}/install.sh" \
     | env UV_INSTALL_DIR="/usr/local/bin" UV_NO_MODIFY_PATH="1" sh
