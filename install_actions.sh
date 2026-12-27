@@ -12,3 +12,11 @@ tar -zxf actions.tar.gz
 rm -f actions.tar.gz
 bash ./bin/installdependencies.sh
 mkdir -p /_work
+
+# The layout self-update leaves behind, so an update only swaps two symlinks. With real
+# folders it copies them out of the image first; on a busy host that outlasts run-helper.sh's
+# 30 s wait, and a container stopped halfway has no bin/ and never starts again.
+for dir in bin externals; do
+  mv "$dir" "$dir.$GH_RUNNER_VERSION"
+  ln -s "/actions-runner/$dir.$GH_RUNNER_VERSION" "$dir"
+done
