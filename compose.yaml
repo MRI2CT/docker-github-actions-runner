@@ -12,9 +12,11 @@ services:
       replicas: ${RUNNER_REPLICAS:-1}
     # Overriding entrypoint drops the image's default CMD unless we restate
     # it here explicitly (Docker/Compose only merge entrypoint+CMD when
-    # neither is overridden) -- keep this in sync with Dockerfile's CMD.
+    # neither is overridden).
+    # run.sh, not Runner.Listener as in Dockerfile's CMD: to update itself the
+    # listener exits, and run.sh waits for the new version and starts it again.
     entrypoint: ["/fleet-entrypoint.sh"]
-    command: ["./bin/Runner.Listener", "run", "--startuptype", "service"]
+    command: ["./run.sh", "--startuptype", "service"]
     env_file:
       - .env
     environment:

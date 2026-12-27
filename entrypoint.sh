@@ -217,7 +217,8 @@ if [[ -n "${_CONFIGURED_ACTIONS_RUNNER_FILES_DIR}" ]]; then
 else
   echo "Runner reusage is disabled"
   if [[ ${_DEBUG_ONLY} == "false" ]]; then
-    [[ -f "/actions-runner/.runner" ]] && rm -f /actions-runner/.runner
+    # config.sh refuses to run if either file is left from before a container restart.
+    rm -f /actions-runner/.runner /actions-runner/.runner_migrated
     configure_runner
   fi
 fi
