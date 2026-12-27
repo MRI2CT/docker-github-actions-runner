@@ -53,3 +53,20 @@ services:
       # the cache, and an environment holding absolute paths must live at a path
       # that means the same thing inside and outside the container.
       - /srv/github-runners/uv-envs:/srv/github-runners/uv-envs
+
+  # Runner count for the GithubRunners* alerts. In the image rather than bind-mounted:
+  # Komodo reclones this folder on every deploy, which breaks mounts of its files.
+  runner-check:
+    image: ${COMPOSE_IMAGE_NAME:-komodo-github-actions-runner:local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    restart: unless-stopped
+    entrypoint: ["/runner-check.sh"]
+    command: []
+    depends_on:
+      - runner
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/lib/node_exporter/textfile_collector:/metrics
