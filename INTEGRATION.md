@@ -108,7 +108,7 @@ RUNNER_GROUP=mri2ct-ci
 EPHEMERAL=true
 RANDOM_RUNNER_SUFFIX=true          # no fixed RUNNER_NAME
 RUN_AS_ROOT=false
-DISABLE_AUTO_UPDATE=true
+DISABLE_AUTO_UPDATE=
 # orange:
 RUNNER_LABELS=mri2ct-cpu
 # dv1 / dv2 / deep:
